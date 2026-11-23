@@ -1,0 +1,2 @@
+anas    asnsai@gmail.com	56546456	Diploma	16	Male	['Python', 'HTML']
+Ali Ali@gmail.com	456748569	SSC	17	Male	['SQL', 'Java']
