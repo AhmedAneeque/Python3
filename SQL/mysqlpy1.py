@@ -8,10 +8,10 @@ conn=mysql.connector.connect(
     )
 mycursor=conn.cursor()
 '''
-    mycursor.execute("CREATE DATABASE IF NOT EXISTS coms")
-    mycursor.execute("SHOW DATABASES")
-    for x in mycursor:
-        print(x)
+mycursor.execute("CREATE DATABASE IF NOT EXISTS coms")
+mycursor.execute("SHOW DATABASES")
+for x in mycursor:
+    print(x)
 '''
 q='''
     CREATE TABLE products(

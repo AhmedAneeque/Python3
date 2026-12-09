@@ -1,0 +1,9 @@
+07 December 2026 
+project1.py Tables Created 
+added information in Tables
+
+08 December
+Blueprint Created for Application
+User interface screen Created
+
+09 December 
