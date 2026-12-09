@@ -1,5 +1,8 @@
+#This is the main application  screen
+
 from tkinter import *
 from tkinter import ttk,messagebox
+from Supp_entry_screen import *
 
 # ---------------- MAIN WINDOW ----------------
 root=Tk()
@@ -8,12 +11,11 @@ root.title("Footwears")
 
 # ---------------FUUNCTIONS------------------
 
-def Supplier_Entry_screen():
-    pass
+def Display_Supplier_Entry():
+    open_Supp_entry()
 
-def Supplier_List_Screen():
+def Display_Supplier_List():
     pass
-
 
 
 
@@ -28,9 +30,9 @@ H1.grid(row=0,column=0,columnspan=4, pady=(20, 10))
 
 S1=Label(root,text="Suppliers",font=("Cambria",24,"bold"),pady=8)
 S1.grid(row=1,column=0,columnspan=2)
-b1=Button(root,text="Entry",font=("Arial",15,"bold"), padx=30,command=Supplier_Entry_screen)
+b1=Button(root,text="Entry",font=("Arial",15,"bold"), padx=30,command=Display_Supplier_Entry)
 b1.grid(row=2,column=0,padx=15)
-b3=Button(root,text="List",font=("Arial",15,"bold"), padx=30,command=Supplier_List_Screen)
+b3=Button(root,text="List",font=("Arial",15,"bold"), padx=30,command=Display_Supplier_List)
 b3.grid(row=2,column=1,padx=(0,30),pady=2)
 
 # Products 

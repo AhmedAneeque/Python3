@@ -7,3 +7,5 @@ Blueprint Created for Application
 User interface screen Created
 
 09 December 
+Supplier entry Interface created
+Supplier List Interface created
