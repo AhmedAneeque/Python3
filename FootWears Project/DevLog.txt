@@ -9,3 +9,8 @@ User interface screen Created
 09 December 
 Supplier entry Interface created
 Supplier List Interface created
+
+10 December
+Product entry screen created 
+product list screen created 
+customer entry screen created

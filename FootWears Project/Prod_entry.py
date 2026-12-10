@@ -1,0 +1,46 @@
+# This is the screen for Supplier entry
+from tkinter import *
+
+# --------Function----------
+def open_prod_entry():
+
+    prod_entry=Tk()
+    prod_entry.title("Product Entry Screen")
+
+    #Heading
+    H31=Label(prod_entry,text="Product Entry",font=("Cambria",32,"bold"),fg="#1E2A5F")
+    H31.grid(row=0,column=0,columnspan=2, pady=(20, 10))
+
+    # Product_id
+    L31=Label(prod_entry,text="Product_id : ",font=("Cambria",24,"bold"),justify="left",anchor="w")
+    L31.grid(row=1,column=0)
+    Product_id=Entry(prod_entry,font=("Cambria",24,"bold"),width=20)
+    Product_id.grid(row=1,column=1,padx=10,pady=10)
+
+    #Product name
+    L32=Label(prod_entry,text="Product Name : ",font=("Cambria",24,"bold"),justify="left",anchor="w")
+    L32.grid(row=2,column=0)
+    Product_name=Entry(prod_entry,font=("Cambria",24,"bold"),width=20)
+    Product_name.grid(row=2,column=1,padx=10,pady=10)
+
+    #Product Price
+    L33=Label(prod_entry,text="Product Price : ",font=("Cambria",24,"bold"),justify="left",anchor="w")
+    L33.grid(row=3,column=0)
+    Product_price=Entry(prod_entry,font=("Cambria",24,"bold"),width=20)
+    Product_price.grid(row=3,column=1,padx=10,pady=10)
+
+    #Product Qty
+    L34=Label(prod_entry,text="Product Qty : ",font=("Cambria",24,"bold"),justify="left",anchor="w")
+    L34.grid(row=4,column=0)
+    Product_qty=Entry(prod_entry,font=("Cambria",24,"bold"),width=20)
+    Product_qty.grid(row=4,column=1,padx=10,pady=10)
+
+    #Buttons
+    b31=Button(prod_entry,text="Submit",font=("Arial",15,"bold"), padx=30)
+    b31.grid(row=5,column=0,padx=15)
+    b32=Button(prod_entry,text="Exit",font=("Arial",15,"bold"), padx=30,command=prod_entry.destroy)
+    b32.grid(row=5,column=1,padx=15)
+    
+
+    
+    prod_entry.mainloop()
