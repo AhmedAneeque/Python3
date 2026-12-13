@@ -12,9 +12,9 @@ def open_prod_entry():
         pid = Product_id.get().strip()
         name = Product_name.get().strip()
         price = Product_price.get().strip()
-        qty = Product_qty.get().strip()
+        category = Product_category.get().strip()
 
-        if not pid or not name or not price or not qty:
+        if not pid or not name or not price or not category:
             messagebox.showwarning("Missing Info", "Please fill all fields.")
             return
 
@@ -48,11 +48,11 @@ def open_prod_entry():
     Product_price=Entry(prod_entry,font=("Cambria",24,"bold"),width=20)
     Product_price.grid(row=3,column=1,padx=10,pady=10)
 
-    #Product Qty
-    L34=Label(prod_entry,text="Product Qty : ",font=("Cambria",24,"bold"),justify="left",anchor="w")
+    #Product Category
+    L34=Label(prod_entry,text="Product Category : ",font=("Cambria",24,"bold"),justify="left",anchor="w")
     L34.grid(row=4,column=0)
-    Product_qty=Entry(prod_entry,font=("Cambria",24,"bold"),width=20)
-    Product_qty.grid(row=4,column=1,padx=10,pady=10)
+    Product_category=Entry(prod_entry,font=("Cambria",24,"bold"),width=20)
+    Product_category.grid(row=4,column=1,padx=10,pady=10)
 
     #Buttons
     b31=Button(prod_entry,text="Submit",font=("Arial",15,"bold"), padx=30,command=Sumbit_product)

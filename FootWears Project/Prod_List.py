@@ -11,20 +11,20 @@ def open_Prod_List():
     H41.grid(row=0,column=0,columnspan=2, pady=(20, 10))
 
     #TreeView Declaration
-    mycols=["Product_id","Name","Price","Qty"]
+    mycols=["Product_id","Name","Price","Category"]
     tree1=ttk.Treeview(Prod_List,columns=mycols,show="headings",height=5)
 
     #Create Columns
     tree1.column("Product_id",anchor=CENTER,width=100)
     tree1.column("Name",anchor=CENTER,width=150)
-    tree1.column("Price",anchor=CENTER,width=50)
-    tree1.column("Qty",anchor=CENTER,width=50)
+    tree1.column("Price",anchor=CENTER,width=70)
+    tree1.column("Category",anchor=CENTER,width=120)
 
     #Create Column Headings
     tree1.heading("Product_id",text="Product_id")
     tree1.heading("Name",text="Name")
     tree1.heading("Price",text="Price")
-    tree1.heading("Qty",text="Qty")
+    tree1.heading("Category",text="Category")
 
     tree1.grid(row=1,column=0,padx=15,pady=15)
 
