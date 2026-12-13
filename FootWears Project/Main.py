@@ -8,6 +8,9 @@ from Supp_List_screen import *
 from Prod_entry import *
 from Prod_List import *
 from Cust_Entry import *
+from Cust_List import *
+from Stock_Entry import *
+from Stock_List import *
 
 # ---------------- MAIN WINDOW ----------------
 root=Tk()
@@ -32,8 +35,13 @@ def Display_Customer_Entry():
     open_cust_entry()
 
 def Display_Customer_Record():
-    pass
+    open_Cust_List()
 
+def Display_Stock_Entry():
+    open_Stock_entry()
+
+def Display_Stock_Record():
+    open_Stock_List()
 
 # ---------------- PERSONAL DETAILS ----------------
 #Heading
@@ -67,15 +75,18 @@ S1=Label(root,text="Customer",font=("Cambria",24,"bold"),padx=25,pady=25)
 S1.grid(row=3,column=0,columnspan=2)
 b1=Button(root,text="Entry",font=("Arial",15,"bold"),padx=30,pady=2,command=open_cust_entry)
 b1.grid(row=4,column=0,padx=15)
-b3=Button(root,text="List",font=("Arial",15,"bold"),padx=30,pady=2)
+b3=Button(root,text="List",font=("Arial",15,"bold"),padx=30,pady=2,command=Display_Customer_Record)
 b3.grid(row=4,column=1,padx=(0,30),pady=2)
 
 # Stock 
 S2=Label(root,text="Stock",font=("Cambria",24,"bold"),padx=25,pady=25)
 S2.grid(row=3,column=2,columnspan=2)
-b2=Button(root,text="Entry",font=("Arial",15,"bold"),padx=30,pady=2)
+b2=Button(root,text="Entry",font=("Arial",15,"bold"),padx=30,pady=2,command=Display_Stock_Entry)
 b2.grid(row=4,column=2,padx=15)
-b4=Button(root,text="List",font=("Arial",15,"bold"),padx=30,pady=2)
-b4.grid(row=4,column=3,padx=(0,30),pady=2)
+b4=Button(root,text="List",font=("Arial",15,"bold"),padx=30,pady=2,command=Display_Stock_Record)
+b4.grid(row=4,column=3,padx=(0,30))
+
+b5=Button(root,text="Exit",font=("Arial",15,"bold"), padx=30,command=root.destroy)
+b5.grid(row=5,column=0,padx=25,pady=2,columnspan=4)
 
 root.mainloop()

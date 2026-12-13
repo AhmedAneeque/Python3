@@ -1,5 +1,6 @@
-# This is the screen for Supplier entry
+# This is the screen for Product entry
 from tkinter import *
+from tkinter import messagebox
 
 # --------Function----------
 def open_prod_entry():
@@ -7,6 +8,24 @@ def open_prod_entry():
     prod_entry=Tk()
     prod_entry.title("Product Entry Screen")
 
+    def Sumbit_product():
+        pid = Product_id.get().strip()
+        name = Product_name.get().strip()
+        price = Product_price.get().strip()
+        qty = Product_qty.get().strip()
+
+        if not pid or not name or not price or not qty:
+            messagebox.showwarning("Missing Info", "Please fill all fields.")
+            return
+
+        # try:
+        #     price_val = float(price)
+        #     qty_val = int(qty)
+        # except ValueError:
+        #     messagebox.showerror("Invalid Input", "Price must be a number and Qty must be a whole number.")
+        #     return
+
+        
     #Heading
     H31=Label(prod_entry,text="Product Entry",font=("Cambria",32,"bold"),fg="#1E2A5F")
     H31.grid(row=0,column=0,columnspan=2, pady=(20, 10))
@@ -36,7 +55,7 @@ def open_prod_entry():
     Product_qty.grid(row=4,column=1,padx=10,pady=10)
 
     #Buttons
-    b31=Button(prod_entry,text="Submit",font=("Arial",15,"bold"), padx=30)
+    b31=Button(prod_entry,text="Submit",font=("Arial",15,"bold"), padx=30,command=Sumbit_product)
     b31.grid(row=5,column=0,padx=15)
     b32=Button(prod_entry,text="Exit",font=("Arial",15,"bold"), padx=30,command=prod_entry.destroy)
     b32.grid(row=5,column=1,padx=15)

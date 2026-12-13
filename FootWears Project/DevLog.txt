@@ -14,3 +14,10 @@ Supplier List Interface created
 Product entry screen created 
 product list screen created 
 customer entry screen created
+
+12 December
+stock list and record screen created 
+tree view created
+
+13 December
+treeview created of remaining records

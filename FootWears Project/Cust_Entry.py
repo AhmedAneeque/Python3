@@ -1,5 +1,6 @@
 # This is the screen for Supplier entry
 from tkinter import *
+from tkinter import messagebox
 
 # --------Function----------
 def open_cust_entry():
@@ -7,6 +8,18 @@ def open_cust_entry():
     Cust_entry=Tk()
     Cust_entry.title("Customer Entry Screen")
 
+
+    def Sumbit_Customer():
+        pid = Customer_id.get().strip()
+        name = Customer_name.get().strip()
+        ph_no = Customer_ph_no.get().strip()
+        city = Customer_city.get().strip()
+
+        if not pid or not name or not ph_no or not city:
+            messagebox.showwarning("Missing Info", "Please fill all fields.")
+            return
+
+        
     #Heading
     H51=Label(Cust_entry,text="Customer Entry",font=("Cambria",32,"bold"),fg="#1E2A5F")
     H51.grid(row=0,column=0,columnspan=2, pady=(20, 10))
@@ -36,7 +49,7 @@ def open_cust_entry():
     Customer_city.grid(row=4,column=1,padx=10,pady=10)
 
     #Buttons
-    b51=Button(Cust_entry,text="Submit",font=("Arial",15,"bold"), padx=30)
+    b51=Button(Cust_entry,text="Submit",font=("Arial",15,"bold"), padx=30,command=Sumbit_Customer)
     b51.grid(row=5,column=0,padx=15)
     b52=Button(Cust_entry,text="Exit",font=("Arial",15,"bold"), padx=30,command=Cust_entry.destroy)
     b52.grid(row=5,column=1,padx=15)

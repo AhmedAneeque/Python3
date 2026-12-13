@@ -1,5 +1,6 @@
 # This is the screen for Supplier entry
 from tkinter import *
+from tkinter import messagebox
 
 # --------Function----------
 def open_Supp_entry():
@@ -7,6 +8,17 @@ def open_Supp_entry():
     supp_entry=Tk()
     supp_entry.title("Supplier Entry Screen")
 
+    def Sumbit_Supplier():
+        pid = Supplier_id.get().strip()
+        name = Supplier_name.get().strip()
+        ph_no = Supplier_ph_no.get().strip()
+        product = Supplier_product.get().strip()
+
+        if not pid or not name or not ph_no or not product:
+            messagebox.showwarning("Missing Info", "Please fill all fields.")
+            return
+
+        
     #Heading
     H11=Label(supp_entry,text="Supplier Entry",font=("Cambria",32,"bold"),fg="#1E2A5F")
     H11.grid(row=0,column=0,columnspan=2, pady=(20, 10))
@@ -36,7 +48,7 @@ def open_Supp_entry():
     Supplier_product.grid(row=4,column=1,padx=10,pady=10)
 
     #Buttons
-    b11=Button(supp_entry,text="Submit",font=("Arial",15,"bold"), padx=30)
+    b11=Button(supp_entry,text="Submit",font=("Arial",15,"bold"), padx=30,command=Sumbit_Supplier)
     b11.grid(row=5,column=0,padx=15)
     b12=Button(supp_entry,text="Exit",font=("Arial",15,"bold"), padx=30,command=supp_entry.destroy)
     b12.grid(row=5,column=1,padx=15)
