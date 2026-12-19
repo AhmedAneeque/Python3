@@ -1,6 +1,7 @@
 # This is the screen for Supplier entry
 from tkinter import *
 from tkinter import messagebox
+from db_script import conn
 
 # --------Function----------
 def open_Supp_entry():
@@ -13,6 +14,21 @@ def open_Supp_entry():
         name = Supplier_name.get().strip()
         ph_no = Supplier_ph_no.get().strip()
         product = Supplier_product.get().strip()
+
+        # Suppliers insert
+        cursor=conn.cursor()
+        Supp_ins='''
+        INSERT INTO Suppliers(s_id,sname,ph_no,Products)
+        VALUES(%s,%s,%s,%s)
+        '''
+        Su=(pid,name,ph_no,product)
+        
+        cursor.execute(Supp_ins,Su)
+        conn.commit()
+        
+        cursor.execute("SELECT * FROM Suppliers")
+        for x in cursor.fetchall():
+            print(x)
 
         if not pid or not name or not ph_no or not product:
             messagebox.showwarning("Missing Info", "Please fill all fields.")

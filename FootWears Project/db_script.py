@@ -32,8 +32,8 @@ supp='''
     CREATE TABLE Suppliers(
     s_id INT PRIMARY KEY,
     sname VARCHAR(50) NOT NULL,
-    Products VARCHAR(50) NOT NULL,
-    price DECIMAL(10,2) NOT NULL
+    ph_no VARCHAR(20) NOT NULL,
+    Products VARCHAR(50) NOT NULL
     )
     '''
 '''
@@ -42,6 +42,8 @@ cursor.execute("SHOW TABLES")
 for x in cursor:
     print(x)
 '''
+# cursor.execute("DROP TABLE suppliers")
+
 ## Customer Table ##
 cust='''
     CREATE TABLE Customer(
@@ -57,7 +59,74 @@ cursor.execute("SHOW TABLES")
 for x in cursor:
     print(x)
 '''
-# def create_connetion():
-#     pass
+
+## Stock Table ##
+st='''
+    CREATE TABLE Stock(
+    p_id INT PRIMARY KEY ,
+    Qty SMALLINT NOT NULL,
+    Date TIME_STAMP NOT NULL
+    )
+    '''
+'''
+cursor.execute(st)
+cursor.execute("SHOW TABLES")
+for x in cursor:
+    print(x)
+'''
+
+# Suppliers insert
+
+Supp_ins='''
+INSERT INTO Suppliers(s_id,sname,ph_no,Products)
+VALUES(%s,%s,%s,%s)
+'''
+S1=(101,"Ajay",9876785500,"Adidas")
+S2=(102,"Rahul",85464554,"Puma")
+S3=(103,"Raju",9876785500,"Woodland")
+S4=(104,"Ali",564687456,"Nike")
+
+'''
+cursor.execute(Supp_ins,S4)
+conn.commit()
+'''
+# cursor.execute("SELECT * FROM Suppliers")
+# for x in cursor:
+#     print(x)
 
 
+# Products insert
+Prod_ins='''
+INSERT INTO products(pid,pname,pcategory,price)
+VALUES(%s,%s,%s,%s)
+'''
+P1=(1001,"Adidas","Sneakers",5500)
+P2=(1002,"Puma","Sneakers",4500)
+P3=(1003,"Woodland","Boots",7500)
+P4=(1004,"Nike","Sneakers",10500)
+P5=(1005,"Puma","Sports",3500)
+'''
+cursor.execute(Prod_ins,P5)
+conn.commit()
+'''
+# cursor.execute("SELECT * FROM products")
+# for x in cursor:
+#     print(x)
+
+
+# Customer insert
+cust_ins='''
+INSERT INTO Customer(c_id,cname,ph_no,City)
+VALUES(%s,%s,%s,%s)
+'''
+C1=(10001,"Ahmed",6546456378,"Malegaon")
+C2=(10002,"Raju",5467675679,"Pune")
+C3=(10003,"Ammar",5454115647,"Mumbai")
+C4=(10004,"Arhan",6546456398,"Malegaon")
+
+# cursor.execute(cust_ins,C3)
+# conn.commit()
+
+# cursor.execute("SELECT * FROM Customer")
+# for x in cursor:
+#     print(x)

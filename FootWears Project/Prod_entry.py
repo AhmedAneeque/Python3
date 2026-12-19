@@ -1,4 +1,5 @@
 # This is the screen for Product entry
+from db_script import conn
 from tkinter import *
 from tkinter import messagebox
 
@@ -14,9 +15,26 @@ def open_prod_entry():
         price = Product_price.get().strip()
         category = Product_category.get().strip()
 
+        cursor=conn.cursor()
+        # Products insert
+        Prod_ins='''
+        INSERT INTO products(pid,pname,pcategory,price)
+        VALUES(%s,%s,%s,%s)'''
+       
+        Pr=(pid,name,category,price)
+        
+        cursor.execute(Prod_ins,Pr)
+        conn.commit()
+
+        a='''SELECT * FROM products'''
+        cursor.execute(a)
+        for x in cursor.fetchall():
+            print(x)
+
         if not pid or not name or not price or not category:
             messagebox.showwarning("Missing Info", "Please fill all fields.")
             return
+    
 
         # try:
         #     price_val = float(price)

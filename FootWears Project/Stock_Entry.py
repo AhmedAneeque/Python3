@@ -1,6 +1,7 @@
 # This is the screen for Stock entry
 from tkinter import *
 from tkinter import messagebox
+from db_script import conn
 
 # --------Function----------
 def open_Stock_entry():
