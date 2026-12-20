@@ -1,5 +1,6 @@
 from tkinter import *
 from tkinter import ttk
+from db_script import conn
 
 def open_Supp_List():
 
@@ -25,6 +26,15 @@ def open_Supp_List():
     tree1.heading("Name",text="Name")
     tree1.heading("Ph_no",text="Ph_no")
     tree1.heading("Product",text="Product")
+
+    # Fetch data from MySQL
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM Suppliers")
+    data = cursor.fetchall()
+
+    # Insert data into Treeview
+    for x in data:
+        tree1.insert("", END, values=x)    
 
     tree1.grid(row=1,column=0,padx=15,pady=15)
 

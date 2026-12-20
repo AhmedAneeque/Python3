@@ -1,5 +1,6 @@
 from tkinter import *
 from tkinter import ttk
+from db_script import conn
 
 def open_Cust_List():
 
@@ -25,6 +26,18 @@ def open_Cust_List():
     tree1.heading("Name",text="Name")
     tree1.heading("Ph_no",text="Ph_no")
     tree1.heading("City",text="City")
+
+    # Fetch data from MySQL
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM Customer")
+    data = cursor.fetchall()
+
+    # Insert data into Treeview
+    for x in data:
+        tree1.insert("", END, values=x)
+
+    # for i in range(len(sr)):
+    # tree1.insert("",END,values=(sr[i],names[i],gender[i],ages[i]))
 
     tree1.grid(row=1,column=0,padx=15,pady=15)
 

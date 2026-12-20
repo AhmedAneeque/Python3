@@ -3,6 +3,7 @@ from tkinter import *
 from tkinter import messagebox
 from db_script import conn
 
+
 # --------Function----------
 def open_Stock_entry():
 
@@ -18,6 +19,26 @@ def open_Stock_entry():
             messagebox.showwarning("Missing Info", "Please fill all fields.")
             return
 
+        else:
+            cursor=conn.cursor()
+            # Stock insert
+            Stock_ins='''
+            INSERT INTO Stock(pid,qty,date)
+            VALUES(%s,%s,%s,%s)'''
+        
+            st=(pid,qty,date)
+            
+            cursor.execute(Stock_ins,st)
+            conn.commit()
+
+            a='''SELECT * FROM Stock'''
+            cursor.execute(a)
+            for x in cursor.fetchall():
+                print(x)
+
+            Product_id.delete(0, END)
+            Stock_qty.delete(0, END)
+            Stocking_Date.delete(0, END)
         
     #Heading
     H71=Label(Stock_entry,text="Product Entry",font=("Cambria",32,"bold"),fg="#1E2A5F")

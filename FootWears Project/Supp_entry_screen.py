@@ -15,24 +15,31 @@ def open_Supp_entry():
         ph_no = Supplier_ph_no.get().strip()
         product = Supplier_product.get().strip()
 
-        # Suppliers insert
-        cursor=conn.cursor()
-        Supp_ins='''
-        INSERT INTO Suppliers(s_id,sname,ph_no,Products)
-        VALUES(%s,%s,%s,%s)
-        '''
-        Su=(pid,name,ph_no,product)
-        
-        cursor.execute(Supp_ins,Su)
-        conn.commit()
-        
-        cursor.execute("SELECT * FROM Suppliers")
-        for x in cursor.fetchall():
-            print(x)
-
         if not pid or not name or not ph_no or not product:
             messagebox.showwarning("Missing Info", "Please fill all fields.")
             return
+
+        else:
+            # Suppliers insert
+            cursor=conn.cursor()
+            Supp_ins='''
+            INSERT INTO Suppliers(s_id,sname,ph_no,Products)
+            VALUES(%s,%s,%s,%s)
+            '''
+            Su=(pid,name,ph_no,product)
+            
+            cursor.execute(Supp_ins,Su)
+            conn.commit()
+            
+            cursor.execute("SELECT * FROM Suppliers")
+            for x in cursor.fetchall():
+                print(x)
+
+            Supplier_id.delete(0, END)
+            Supplier_name.delete(0, END)
+            Supplier_ph_no.delete(0, END)
+            Supplier_product.delete(0, END)            
+
 
         
     #Heading

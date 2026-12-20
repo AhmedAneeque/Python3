@@ -15,33 +15,31 @@ def open_prod_entry():
         price = Product_price.get().strip()
         category = Product_category.get().strip()
 
-        cursor=conn.cursor()
-        # Products insert
-        Prod_ins='''
-        INSERT INTO products(pid,pname,pcategory,price)
-        VALUES(%s,%s,%s,%s)'''
-       
-        Pr=(pid,name,category,price)
-        
-        cursor.execute(Prod_ins,Pr)
-        conn.commit()
-
-        a='''SELECT * FROM products'''
-        cursor.execute(a)
-        for x in cursor.fetchall():
-            print(x)
-
         if not pid or not name or not price or not category:
             messagebox.showwarning("Missing Info", "Please fill all fields.")
             return
-    
 
-        # try:
-        #     price_val = float(price)
-        #     qty_val = int(qty)
-        # except ValueError:
-        #     messagebox.showerror("Invalid Input", "Price must be a number and Qty must be a whole number.")
-        #     return
+        else:
+            cursor=conn.cursor()
+            # Products insert
+            Prod_ins='''
+            INSERT INTO products(pid,pname,pcategory,price)
+            VALUES(%s,%s,%s,%s)'''
+        
+            Pr=(pid,name,category,price)
+            
+            cursor.execute(Prod_ins,Pr)
+            conn.commit()
+
+            a='''SELECT * FROM products'''
+            cursor.execute(a)
+            for x in cursor.fetchall():
+                print(x)
+
+            Product_id.delete(0, END)
+            Product_name.delete(0, END)
+            Product_price.delete(0, END)
+            Product_category.delete(0, END)
 
         
     #Heading

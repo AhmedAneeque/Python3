@@ -65,7 +65,7 @@ st='''
     CREATE TABLE Stock(
     p_id INT PRIMARY KEY ,
     Qty SMALLINT NOT NULL,
-    Date TIME_STAMP NOT NULL
+    Date VARCHAR(20) NOT NULL
     )
     '''
 '''
