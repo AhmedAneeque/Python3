@@ -11,11 +11,11 @@ def open_Stock_entry():
     Stock_entry.title("Stock Entry Screen")
 
     def Sumbit_Stock():
-        pid = Product_id.get().strip()
+        p_id = Product_id.get().strip()
         qty = Stock_qty.get().strip()
         date = Stocking_Date.get().strip()
 
-        if not pid or not qty or not date:
+        if not p_id or not qty or not date:
             messagebox.showwarning("Missing Info", "Please fill all fields.")
             return
 
@@ -23,15 +23,15 @@ def open_Stock_entry():
             cursor=conn.cursor()
             # Stock insert
             Stock_ins='''
-            INSERT INTO Stock(pid,qty,date)
-            VALUES(%s,%s,%s,%s)'''
+            INSERT INTO stock(p_id,qty,date)
+            VALUES(%s,%s,%s)'''
         
-            st=(pid,qty,date)
+            st=(p_id,qty,date)
             
             cursor.execute(Stock_ins,st)
             conn.commit()
 
-            a='''SELECT * FROM Stock'''
+            a='''SELECT * FROM stock'''
             cursor.execute(a)
             for x in cursor.fetchall():
                 print(x)
@@ -41,7 +41,7 @@ def open_Stock_entry():
             Stocking_Date.delete(0, END)
         
     #Heading
-    H71=Label(Stock_entry,text="Product Entry",font=("Cambria",32,"bold"),fg="#1E2A5F")
+    H71=Label(Stock_entry,text="Stock Entry",font=("Cambria",32,"bold"),fg="#1E2A5F")
     H71.grid(row=0,column=0,columnspan=2, pady=(20, 10))
 
     # Product_id

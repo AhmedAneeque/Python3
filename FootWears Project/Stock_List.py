@@ -27,7 +27,7 @@ def open_Stock_List():
 
     # Fetch data from MySQL
     cursor = conn.cursor()
-    cursor.execute("SELECT * FROM Stock")
+    cursor.execute("SELECT * FROM stock")
     data = cursor.fetchall()
 
     # Insert data into Treeview
