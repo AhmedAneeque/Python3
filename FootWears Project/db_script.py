@@ -130,3 +130,22 @@ C4=(10004,"Arhan",6546456398,"Malegaon")
 # cursor.execute("SELECT * FROM Customer")
 # for x in cursor:
 #     print(x)
+
+
+## Sales Table ##
+sale='''CREATE TABLE sales (
+    sid VARCHAR(20) PRIMARY KEY,
+    Cust_id VARCHAR(20),
+    pid VARCHAR(20),
+    quantity INT,
+    sale_date DATE,
+    total_amount DECIMAL(10,2),
+
+    FOREIGN KEY (Cust_id) REFERENCES customers(Cust_id),
+    FOREIGN KEY (pid) REFERENCES products(pid)
+)'''
+
+cursor.execute(sale)
+cursor.execute("SHOW TABLES")
+for x in cursor:
+    print(x)

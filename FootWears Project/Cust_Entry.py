@@ -11,12 +11,12 @@ def open_cust_entry():
 
 
     def Sumbit_Customer():
-        pid = Customer_id.get().strip()
+        Cust_id = Customer_id.get().strip()
         name = Customer_name.get().strip()
         ph_no = Customer_ph_no.get().strip()
         city = Customer_city.get().strip()
 
-        if not pid or not name or not ph_no or not city:
+        if not Cust_id or not name or not ph_no or not city:
             messagebox.showwarning("Missing Info", "Please fill all fields.")
             return
 
@@ -27,7 +27,7 @@ def open_cust_entry():
             INSERT INTO Customer(c_id,cname,ph_no,City)
             VALUES(%s,%s,%s,%s)
             '''
-            Cu=(pid,name,ph_no,city)
+            Cu=(Cust_id,name,ph_no,city)
 
             cursor.execute(cust_ins,Cu)
             conn.commit()
