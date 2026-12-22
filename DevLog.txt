@@ -1,0 +1,24 @@
+07 December 2026 
+project1.py Tables Created 
+added information in Tables
+
+08 December
+Blueprint Created for Application
+User interface screen Created
+
+09 December 
+Supplier entry Interface created
+Supplier List Interface created
+
+10 December
+Product entry screen created 
+product list screen created 
+customer entry screen created
+
+12 December
+stock list and record screen created 
+tree view created
+
+13 December
+treeview created of remaining records
+Database created
