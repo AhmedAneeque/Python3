@@ -145,7 +145,7 @@ sale='''CREATE TABLE sales (
     FOREIGN KEY (pid) REFERENCES products(pid)
 )'''
 
-cursor.execute(sale)
-cursor.execute("SHOW TABLES")
-for x in cursor:
-    print(x)
+# cursor.execute(sale)
+# cursor.execute("SHOW TABLES")
+# for x in cursor:
+#     print(x)
