@@ -4,8 +4,13 @@ from db_script import conn
 
 def open_Supp_List():
 
-    supp_List=Tk()
-    supp_List.title("Supplier Records Screen")
+    root = Tk()
+    root.geometry("770x680+350+15")
+    root.config(bg="#F1F3F5")
+    root.overrideredirect(TRUE)
+
+    supp_List = Frame(root, bg="#F1F3F5", padx=15, pady=15)
+    supp_List.place(relx=0.5, rely=0.5, anchor=CENTER)
 
     #Heading
     H21=Label(supp_List,text="Supplier Record",font=("Cambria",32,"bold"),fg="#1E2A5F")
@@ -38,7 +43,8 @@ def open_Supp_List():
 
     tree1.grid(row=1,column=0,padx=15,pady=15)
 
-    b25=Button(supp_List,text="Exit",font=("Arial",15,"bold"), padx=30,command=supp_List.destroy)
+    b25=Button(supp_List,text="Exit",font=("Arial",15,"bold"),width=12,bg="#DC3545",fg="white",
+        activebackground="#B02A37",activeforeground="white",relief="flat",bd=0,cursor="hand2",command=root.destroy)
     b25.grid(row=5,column=0,padx=25,pady=2)
 
-    supp_List.mainloop()
+    root.mainloop()

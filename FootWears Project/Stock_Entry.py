@@ -7,9 +7,27 @@ from db_script import conn
 # --------Function----------
 def open_Stock_entry():
 
-    Stock_entry=Tk()
-    Stock_entry.title("Stock Entry Screen")
+    root = Tk()
+    root.geometry("770x680+350+15")
+    root.config(bg="#F1F3F5")
+    root.overrideredirect(TRUE)
 
+    Stock_entry = Frame(root, bg="#F1F3F5", padx=15, pady=15)
+    Stock_entry.place(relx=0.5, rely=0.5, anchor=CENTER)
+
+    label_style = {
+      "font": ("Cambria", 26, "bold"),
+      "fg": "#1E2A5F",
+      "bg": "#F1F3F5"}
+
+    entry_style = {
+      "font": ("Cambria", 22),
+      "width": 22,
+      "bg": "white",
+      "fg": "#111827",
+      "relief": "solid",
+      "bd": 1}
+    
     def Sumbit_Stock():
         p_id = Product_id.get().strip()
         qty = Stock_qty.get().strip()
@@ -36,6 +54,7 @@ def open_Stock_entry():
             for x in cursor.fetchall():
                 print(x)
 
+            messagebox.showinfo("Saved", "Customer added successfully!", parent=root)
             Product_id.delete(0, END)
             Stock_qty.delete(0, END)
             Stocking_Date.delete(0, END)
@@ -45,28 +64,31 @@ def open_Stock_entry():
     H71.grid(row=0,column=0,columnspan=2, pady=(20, 10))
 
     # Product_id
-    L71=Label(Stock_entry,text="Product_id : ",font=("Cambria",24,"bold"),justify="left",anchor="w")
+    L71=Label(Stock_entry,text="Product_id : ",**label_style,justify="left",anchor="w")
     L71.grid(row=1,column=0)
-    Product_id=Entry(Stock_entry,font=("Cambria",24,"bold"),width=20)
+    Product_id=Entry(Stock_entry,**entry_style)
     Product_id.grid(row=1,column=1,padx=10,pady=10)
 
     #Product Qty
-    L72=Label(Stock_entry,text="Stock Qty : ",font=("Cambria",24,"bold"),justify="left",anchor="w")
+    L72=Label(Stock_entry,text="Stock Qty : ",**label_style,justify="left",anchor="w")
     L72.grid(row=2,column=0)
-    Stock_qty=Entry(Stock_entry,font=("Cambria",24,"bold"),width=20)
+    Stock_qty=Entry(Stock_entry,**entry_style)
     Stock_qty.grid(row=2,column=1,padx=10,pady=10)
 
     #Date of Stock
-    L73=Label(Stock_entry,text="Stocking Date: ",font=("Cambria",24,"bold"),justify="left",anchor="w")
+    L73=Label(Stock_entry,text="Stocking Date: ",**label_style,justify="left",anchor="w")
     L73.grid(row=3,column=0)
-    Stocking_Date=Entry(Stock_entry,font=("Cambria",24,"bold"),width=20)
+    Stocking_Date=Entry(Stock_entry,**entry_style)
     Stocking_Date.grid(row=3,column=1,padx=10,pady=10)
 
     #Buttons
-    b71=Button(Stock_entry,text="Submit",font=("Arial",15,"bold"), padx=30,command=Sumbit_Stock)
-    b71.grid(row=5,column=0,padx=15)
-    b72=Button(Stock_entry,text="Exit",font=("Arial",15,"bold"), padx=30,command=Stock_entry.destroy)
-    b72.grid(row=5,column=1,padx=15)
+    b71=Button(Stock_entry,text="Submit",font=("Arial",15,"bold"),width=12,bg="#198754",fg="white",
+        activebackground="#157347",activeforeground="white",relief="flat",bd=0,cursor="hand2",command=Sumbit_Stock)
+    b71.grid(row=5,column=0,pady=(25, 5), padx=10)
+
+    b72=Button(Stock_entry,text="Exit",font=("Arial",15,"bold"),width=12,bg="#DC3545",fg="white",
+        activebackground="#B02A37",activeforeground="white",relief="flat",bd=0,cursor="hand2",command=root.destroy)
+    b72.grid(row=5,column=1,pady=(25, 5), padx=10)
     
 
-    Stock_entry.mainloop()
+    root.mainloop()

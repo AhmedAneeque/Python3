@@ -4,8 +4,14 @@ from db_script import conn
 
 def open_Prod_List():
 
-    Prod_List=Tk()
-    Prod_List.title("Product Records Screen")
+    root = Tk()
+    root.geometry("770x680+350+15")
+    root.config(bg="#F1F3F5")
+    root.overrideredirect(TRUE)
+
+    Prod_List = Frame(root, bg="#F1F3F5", padx=15, pady=15)
+    Prod_List.place(relx=0.5, rely=0.5, anchor=CENTER)
+
 
     #Heading
     H41=Label(Prod_List,text="Product Record",font=("Cambria",32,"bold"),fg="#1E2A5F")
@@ -39,8 +45,9 @@ def open_Prod_List():
     tree1.grid(row=1,column=0,padx=15,pady=15)
 
 
-    b45=Button(Prod_List,text="Exit",font=("Arial",15,"bold"), padx=30,command=Prod_List.destroy)
+    b45=Button(Prod_List,text="Exit",font=("Arial",15,"bold"),width=12,bg="#DC3545",fg="white",
+        activebackground="#B02A37",activeforeground="white",relief="flat",bd=0,cursor="hand2",command=root.destroy)
     b45.grid(row=5,column=0,padx=25,pady=2)
 
 
-    Prod_List.mainloop()
+    root.mainloop()

@@ -4,8 +4,13 @@ from db_script import conn
 
 def open_Stock_List():
 
-    stock_List=Tk()
-    stock_List.title("Stock Records Screen")
+    root = Tk()
+    root.geometry("770x680+350+15")
+    root.config(bg="#F1F3F5")
+    root.overrideredirect(TRUE)
+
+    stock_List = Frame(root, bg="#F1F3F5", padx=15, pady=15)
+    stock_List.place(relx=0.5, rely=0.5, anchor=CENTER)
 
     #Heading
     H81=Label(stock_List,text="Stock Record",font=("Cambria",32,"bold"),fg="#1E2A5F")
@@ -37,7 +42,8 @@ def open_Stock_List():
     tree1.grid(row=1,column=0,padx=15,pady=15)
 
 
-    b85=Button(stock_List,text="Exit",font=("Arial",15,"bold"), padx=30,command=stock_List.destroy)
+    b85=Button(stock_List,text="Exit",font=("Arial",15,"bold"),width=10,bg="#DC3545",fg="white",
+        activebackground="#B02A37",activeforeground="white",relief="flat",bd=0,cursor="hand2",command=root.destroy)
     b85.grid(row=5,column=0,padx=25,pady=2)
 
-    stock_List.mainloop()
+    root.mainloop()
