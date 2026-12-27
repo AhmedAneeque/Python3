@@ -11,11 +11,11 @@ def open_Cust_List():
 
     style = ttk.Style(root)
     style.theme_use("clam")
-    # style.configure("Treeview", font=("Segoe UI", 11), rowheight=30)
+    style.configure("Treeview", font=("Segoe UI", 10), rowheight=30)
     # style.configure(
     #     "Treeview.Heading",
     #     font=("Segoe UI", 12, "bold"),
-    #     background="#1E2A5F",
+    #     background="#1E5F5F",
     #     foreground="white",
     # )
 
@@ -34,7 +34,7 @@ def open_Cust_List():
     tree1.column("Cust_id",anchor=CENTER,width=100)
     tree1.column("Name",anchor=CENTER,width=150)
     tree1.column("Ph_no",anchor=CENTER,width=100)
-    tree1.column("City",anchor=CENTER,width=70)
+    tree1.column("City",anchor=CENTER,width=100)
 
     #Create Column Headings
     tree1.heading("Cust_id",text="Customer_id")
