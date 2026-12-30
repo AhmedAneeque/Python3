@@ -3,6 +3,7 @@
 -- CREATE DATABASE elearning; 
 USE elearning;
 
+/*
 -- 2. CREATE STUDENTS TABLE 
 CREATE TABLE IF NOT EXISTS Students (    
 student_id INT PRIMARY KEY,    
@@ -36,7 +37,7 @@ manager_id INT,
 FOREIGN KEY (manager_id) REFERENCES Employees(employee_id) );
 
 -- 6. INSERT 20 STUDENT RECORDS 
-/*
+
 INSERT INTO Students VALUES 
 (1, 'Aarav Patil', 'Male', 'Malegaon', 20), 
 (2, 'Sara Khan', 'Female', 'Malegaon', 19), 
@@ -102,10 +103,10 @@ INSERT INTO Employees VALUES
 -- DESCRIBE enrollments;
 
 -- 10. DISPLAY ALL TABLE RECORDS 
-SELECT * FROM Students; 
-SELECT * FROM Courses; 
-SELECT * FROM Enrollments; 
-SELECT * FROM Employees;
+-- SELECT * FROM Students; 
+-- SELECT * FROM Courses; 
+-- SELECT * FROM Enrollments; 
+-- SELECT * FROM Employees;
 
 -- 11. VERIFY TOTAL RECORDS 
 -- SELECT COUNT(*) AS Total_Students FROM Students; 
@@ -113,6 +114,24 @@ SELECT * FROM Employees;
 -- SELECT COUNT(*) AS Total_Enrollments FROM Enrollments; 
 -- SELECT COUNT(*) AS Total_Employees FROM Employees;
 
+-- 12. INNER JOIN: STUDENTS WITH ENROLLMENT DETAILS  
+SELECT    
+	s.student_id,   
+	s.student_name,    
+	e.course_id 
+FROM Students s
+INNER JOIN Enrollments e
+	ON s.student_id = e.student_id;
 
+-- 13. INNER JOIN: STUDENTS WITH COURSE NAMES 
+SELECT    
+	s.student_name,    
+	c.course_name,    
+	e.enrollment_date 
+FROM Students s 
+INNER JOIN Enrollments e    
+	ON s.student_id = e.student_id 
+INNER JOIN Courses c    
+	ON e.course_id = c.course_id;
 
 
