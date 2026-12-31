@@ -148,3 +148,19 @@ sale='''CREATE TABLE sales (
 # cursor.execute("SHOW TABLES")
 # for x in cursor:
 #     print(x)
+
+##Purchase Table##
+purc='''CREATE TABLE Purchase(
+    purchase_id INT PRIMARY KEY AUTO_INCREMENT,
+    Product_name VARCHAR(50),
+    Product_price DECIMAL(10,2),
+    quantity INT,
+    Supplier_name VARCHAR(30),
+    purc_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    Amount DECIMAL(15,2) GENERATED ALWAYS AS (Product_price*quantity) STORED
+)'''
+
+# cursor.execute(purc)
+# cursor.execute("SHOW TABLES")
+# for x in cursor:
+#     print(x)

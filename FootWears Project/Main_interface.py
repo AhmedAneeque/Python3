@@ -11,6 +11,7 @@ from Stock_Entry import *
 from Stock_List import *
 from Supp_entry_screen import *
 from Supp_List_screen import *
+from purchase_entry import *
 
 # ---------------- MAIN WINDOW ----------------
 
@@ -48,12 +49,13 @@ def Display_Customer_Record():
   open_Cust_List()
 
 
-def Display_Stock_Entry():
-  open_Stock_entry()
+def Display_Purchase_Entry():
+  open_purchase_entry()
 
 
-def Display_Stock_Record():
-  open_Stock_List()
+def Display_Purchase_Record():
+  # open_Stock_List()
+  pass
 
 
 def Display_Sales_Entry():
@@ -157,15 +159,15 @@ b6.grid(row=2, column=1, padx=14, pady=9)
 b7 = Button(
     main_frame,
     text="Purchase Entry",
-    command=Display_Stock_Entry,
+    command=Display_Purchase_Entry,
     **button_style,
 )
 b7.grid(row=3, column=0, padx=14, pady=9)
 
 b8 = Button(
     main_frame,
-    text="Stock Summary",
-    command=Display_Stock_Record,
+    text="Purchase Records",
+    command=Display_Purchase_Record,
     **button_style,
 )
 b8.grid(row=3, column=1, padx=14, pady=9)

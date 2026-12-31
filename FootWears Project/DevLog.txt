@@ -22,3 +22,10 @@ tree view created
 13 December
 treeview created of remaining records
 Database created
+
+14 December
+connected treeview with Mysql
+
+15 December
+UI inteface screen improved
+
