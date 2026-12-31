@@ -103,8 +103,8 @@ INSERT INTO Employees VALUES
 -- DESCRIBE enrollments;
 
 -- 10. DISPLAY ALL TABLE RECORDS 
--- SELECT * FROM Students; 
--- SELECT * FROM Courses; 
+SELECT * FROM Students; 
+SELECT * FROM Courses; 
 -- SELECT * FROM Enrollments; 
 -- SELECT * FROM Employees;
 
@@ -115,23 +115,64 @@ INSERT INTO Employees VALUES
 -- SELECT COUNT(*) AS Total_Employees FROM Employees;
 
 -- 12. INNER JOIN: STUDENTS WITH ENROLLMENT DETAILS  
-SELECT    
-	s.student_id,   
-	s.student_name,    
-	e.course_id 
-FROM Students s
-INNER JOIN Enrollments e
-	ON s.student_id = e.student_id;
+-- SELECT    
+-- 	s.student_id,   
+-- 	s.student_name,    
+-- 	e.course_id 
+-- FROM Students s
+-- INNER JOIN Enrollments e
+-- 	ON s.student_id = e.student_id;
 
 -- 13. INNER JOIN: STUDENTS WITH COURSE NAMES 
-SELECT    
-	s.student_name,    
-	c.course_name,    
-	e.enrollment_date 
+-- SELECT    
+-- 	s.student_name,    
+-- 	c.course_name,    
+-- 	e.enrollment_date 
+-- FROM Students s 
+-- INNER JOIN Enrollments e    
+-- 	ON s.student_id = e.student_id 
+-- INNER JOIN Courses c    
+-- 	ON e.course_id = c.course_id
+-- WHERE student_name="Aarav Patil";
+
+-- 14-Left join All students with their courses
+-- SELECT s.student_id, s.student_name, c.course_name 
+-- FROM Students s 
+-- LEFT JOIN Enrollments AS e    
+-- ON 
+-- s.student_id = e.student_id 
+-- LEFT JOIN Courses AS c    
+-- ON 
+-- e.course_id = c.course_id;
+
+-- 15. LEFT JOIN: STUDENTS WITHOUT ENROLLMENT 
+-- SELECT s.student_id, s.student_name 
+-- FROM Students AS s 
+-- LEFT JOIN Enrollments AS e    
+-- ON 
+-- s.student_id = e.student_id 
+-- WHERE e.enrollment_id IS NULL;
+
+-- 16. RIGHT JOIN: ALL COURSES WITH ENROLLED STUDENTS 
+-- SELECT c.course_id, c.course_name, e.student_id 
+-- FROM Enrollments AS e 
+-- RIGHT JOIN Courses AS c    
+-- ON 
+-- e.course_id = c.course_id;
+
+-- 17. RIGHT JOIN: COURSES WITHOUT ENROLLMENTS 
+-- SELECT c.course_id, c.course_name 
+-- FROM Enrollments AS e 
+-- RIGHT JOIN Courses AS c    
+-- ON 
+-- e.course_id = c.course_id 
+-- WHERE 
+-- e.enrollment_id IS NULL;
+
+-- 18. CROSS JOIN: EVERY STUDENT-COURSE COMBINATION 
+SELECT s.student_name,c.course_name 
 FROM Students s 
-INNER JOIN Enrollments e    
-	ON s.student_id = e.student_id 
-INNER JOIN Courses c    
-	ON e.course_id = c.course_id;
+CROSS JOIN 
+Courses c;
 
 
